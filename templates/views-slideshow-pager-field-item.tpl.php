@@ -12,10 +12,6 @@
  *
  * @ingroup vss_templates
  */
-$length = 0;
-if (isset($variables['view'])){
-  $length= count($variables['view']->result);
-}
 ?>
 <div
   id="views_slideshow_pager_field_item_<?php print $variables['location']; ?>_<?php print $vss_id; ?>_<?php print $count; ?>"

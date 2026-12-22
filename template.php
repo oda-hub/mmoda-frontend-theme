@@ -107,14 +107,15 @@ function bootstrap_mmoda_form_element_label($variables)
 
   // Style the label as class option to display inline with the element.
   if ($element['#title_display'] == 'after') {
-    $attributes['class'] = 'option';
+    $attributes['class'][] = 'option';
   } elseif ($element['#title_display'] == 'invisible') {
-    $attributes['class'] = 'element-invisible';
+    $attributes['class'][] = 'element-invisible';
   }
 
   $pattern = '/^field_category/';
   if (array_key_exists('#name', $element) and preg_match($pattern, $element['#name']) and isset($element['#return_value'])) {
-    $attributes['class'].= ' mmoda-event-category mmoda-event-' . $element['#return_value'];
+    $attributes['class'][] = 'mmoda-event-category';
+    $attributes['class'][] = 'mmoda-event-' . $element['#return_value'];
   }
 
   if (! empty($element['#label_classes'])) {
